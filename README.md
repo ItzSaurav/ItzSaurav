@@ -9,7 +9,7 @@ Systems and software engineer based in Bangalore, India. Operating across the so
 ## Technical Taxonomy
 
 ### Systems, OS & Kernel Engineering
-- **Languages & Runtimes:** C++20, C, Rust, POSIX Shell, Bash
+- **Languages & Runtimes:** C++20, C, POSIX Shell, Bash
 - **Operating Systems & Virtualization:** Linux Kernel Bootstrap, QEMU / KVM, BusyBox Userspace, Initramfs Packaging
 - **Syscalls & POSIX Primitives:** `mount(2)`, `waitpid(WNOHANG)`, `socket(AF_UNIX)`, `ioctl(SIOCSIFADDR)`, `reboot(RB_POWER_OFF)`
 - **Architectures:** PID 1 Supervisor Loops, DAG Topological Sort Dependency Graphs, Async C++20 HTTP Services (`cpp-httplib`, `libcurl`, `OpenSSL`), Virtual Filesystems (`/proc`, `/sys`, `/dev`, `/run`), UNIX Domain Socket IPC
@@ -77,12 +77,11 @@ Systems and software engineer based in Bangalore, India. Operating across the so
 
 | Project | Description | Tech Stack | Status & Links |
 | :--- | :--- | :--- | :--- |
+| [**MC 26.3 Autonomous Agent**](https://github.com/ItzSaurav/mc-26-3-agent) | 4-layer autonomous Minecraft agent with In-JVM Baritone bridge, 50ms survival reflexes, Model2Vec edge router, and async LLM planner (27/27 tests). | Python 3.12, Minescript, Model2Vec, OpenAI SDK | [GitHub](https://github.com/ItzSaurav/mc-26-3-agent) |
+| [**Meeting Action Extractor**](https://github.com/ItzSaurav/meeting-action-extractor) | Dual-engine (Regex offline + Gemini API) meeting action item extractor with stdlib HTTP server, FastAPI ASGI app, and multi-format export (11/11 tests). | Python, FastAPI, HTML5, CSS3, Vanilla JS | [GitHub](https://github.com/ItzSaurav/meeting-action-extractor) |
 | [**VI Voice Assistant**](https://github.com/ItzSaurav/VI) | Hybrid voice assistant with Cactus Needle 2 local router, safety whitelist, and native Android (API 34) client. | Python, Cactus Needle 2, Kotlin, Groq API | [GitHub](https://github.com/ItzSaurav/VI) |
-| [**AI Tools Newsletter**](https://github.com/ItzSaurav/ai-tools-newsletter) | Automated multi-source aggregation, ranking, and LLM curation newsletter pipeline via GitHub Actions. | Python, LLM APIs, GitHub Actions, HTML | [GitHub](https://github.com/ItzSaurav/ai-tools-newsletter) |
 | [**StudyForge**](https://github.com/ItzSaurav/studyforge) | Gamified productivity web app with XP progression, levels, and streak tracking. | JavaScript, HTML5, CSS3, Firebase | [![CI](https://github.com/ItzSaurav/studyforge/actions/workflows/ci.yml/badge.svg)](https://github.com/ItzSaurav/studyforge) \| [Live Demo](https://studyforge-pearl.vercel.app/) \| [GitHub](https://github.com/ItzSaurav/studyforge) |
 | [**FoodShare**](https://github.com/ItzSaurav/FoodShare) | Community food-sharing progressive web app with fine-grained Cloud Firestore security rules. | JavaScript, Node.js, Firebase Auth, Firestore | [Live Demo](https://idp-blush.vercel.app/) \| [GitHub](https://github.com/ItzSaurav/FoodShare) |
-| [**Assignmate**](https://github.com/ItzSaurav/Assignmate-) | Peer-to-peer academic tutoring platform with course tasks and role-based access. | Python, Flask, SQLite | [GitHub](https://github.com/ItzSaurav/Assignmate-) |
-| [**Neon Nexus Engine**](https://github.com/ItzSaurav/pygame-rpg-engine) | 2D top-down action RPG prototype exploring game loops, Perlin noise terrain, and tile map rendering. | Python, Pygame | [GitHub](https://github.com/ItzSaurav/pygame-rpg-engine) |
 
 ---
 
@@ -92,14 +91,10 @@ Systems and software engineer based in Bangalore, India. Operating across the so
 | :--- | :--- | :--- | :--- |
 | [**keel**](https://github.com/jjssmyhaks-dev/keel) | Audit hash-chain genesis verification, HMAC-SHA256 link tokens, 275-test anti-breach & connector audit suite, status API caching | In Review | [PR #1](https://github.com/jjssmyhaks-dev/keel/pull/1) |
 | [**CONTINUUM**](https://github.com/Under-Research-Labs/CONTINUUM) | Removed unreferenced duplicate memory governance guide | Merged | [PR #634](https://github.com/Under-Research-Labs/CONTINUUM/pull/634) |
-| [**rocketmq-rust**](https://github.com/mxsm/rocketmq-rust) | Added Apache 2.0 license compliance headers to transport modules | Merged | [PR #10075](https://github.com/mxsm/rocketmq-rust/pull/10075) |
 | [**lark**](https://github.com/lark-parser/lark) | Modernized SPPF parse tree documentation to Bootstrap 5 components | In Review | [PR #1638](https://github.com/lark-parser/lark/pull/1638) |
 | [**py-harness**](https://github.com/YauhenBichel/py-harness) | Project site documentation and GitHub Pages deployment guide | Merged | [PR #76](https://github.com/YauhenBichel/py-harness/pull/76) |
 | [**composable-data-stack**](https://github.com/RonaldHensbergen/composable-data-stack) | Documented ifNonempty conditional interpolation semantics | Merged | [PR #560](https://github.com/RonaldHensbergen/composable-data-stack/pull/560) |
 | [**vscode-agent-bell**](https://github.com/chahe-dridi/vscode-agent-bell) | Extension volume settings and Windows WAV audio scaling behavior | Merged | [PR #4](https://github.com/chahe-dridi/vscode-agent-bell/pull/4) |
-| [**kana-dojo**](https://github.com/lingdojo/kana-dojo) | Japanese video game dialogue dataset (Yakuza: Like a Dragon) | Merged | [PR #29819](https://github.com/lingdojo/kana-dojo/pull/29819) |
-| [**30-Days-30-Python-Projects**](https://github.com/Coding-Moves/30-Days-30-Python-Projects-Beginner-Contributions-Only) | Day-05 secure CLI password generator in Python | Merged | [PR #3](https://github.com/Coding-Moves/30-Days-30-Python-Projects-Beginner-Contributions-Only/pull/3) |
-| [**first-contributions**](https://github.com/firstcontributions/first-contributions) | Profile onboarding and contributor roster registration | Merged | [PR #124462](https://github.com/firstcontributions/first-contributions/pull/124462) |
 
 ---
 
