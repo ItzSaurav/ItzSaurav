@@ -63,5 +63,4 @@ Systems and software engineer in Bangalore, India (`Asia/Kolkata`). Building low
 | **composable-data-stack** | Documented `ifNonempty` conditional interpolation semantics | Merged | [PR #560](https://github.com/RonaldHensbergen/composable-data-stack/pull/560) |
 | **vscode-agent-bell** | Documented volume settings and Windows WAV audio scaling | Merged | [PR #4](https://github.com/chahe-dridi/vscode-agent-bell/pull/4) |
 | **rocketmq-rust** | Added Apache 2.0 license compliance headers to RPC transport | Merged | [PR #10075](https://github.com/mxsm/rocketmq-rust/pull/10075) |
-| **keel** | Audit hash-chain genesis check, HMAC-SHA256 tokens, 275-test suite, status caching | In Review | [PR #1](https://github.com/jjssmyhaks-dev/keel/pull/1) |
 | **lark** | Modernized SPPF parse tree documentation to Bootstrap 5 | In Review | [PR #1638](https://github.com/lark-parser/lark/pull/1638) |
