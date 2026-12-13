@@ -1,118 +1,67 @@
 # Saurav Mishra
 
-Systems and software engineer based in Bangalore, India. Operating across the software stack—from low-latency C++20 Linux kernel initialization, PID 1 supervisors, and async C++20 HTTP services to real-time computer vision state engines, AI voice pipelines, and distributed web platforms.
+Systems and software engineer in Bangalore, India (`Asia/Kolkata`). Building low-latency C++20 Linux systems, computer vision state engines, and AI-powered web platforms.
 
 [Portfolio](https://itzsaurav.github.io/) | [Resume (PDF)](https://itzsaurav.github.io/Saurav_Mishra_Resume.pdf) | [LinkedIn](https://www.linkedin.com/in/saurav-mishra-dev/) | [Email](mailto:sauravmishra9045@gmail.com)
 
 ---
 
-## Technical Taxonomy
+## Core Stack
 
-### Systems, OS & Kernel Engineering
-- **Languages & Runtimes:** C++20, C, POSIX Shell, Bash
-- **Operating Systems & Virtualization:** Linux Kernel Bootstrap, QEMU / KVM, BusyBox Userspace, Initramfs Packaging
-- **Syscalls & POSIX Primitives:** `mount(2)`, `waitpid(WNOHANG)`, `socket(AF_UNIX)`, `ioctl(SIOCSIFADDR)`, `reboot(RB_POWER_OFF)`
-- **Architectures:** PID 1 Supervisor Loops, DAG Topological Sort Dependency Graphs, Async C++20 HTTP Services (`cpp-httplib`, `libcurl`, `OpenSSL`), Virtual Filesystems (`/proc`, `/sys`, `/dev`, `/run`), UNIX Domain Socket IPC
-
-### AI, Computer Vision & Intelligent Runtimes
-- **Languages & Frameworks:** Python 3, FastAPI, OpenCV, Google MediaPipe, NetworkX
-- **Algorithms & Graph Science:** 21 3D Joint Landmark Tracking, Euclidean Spatial Distance Vectors, HSV ROI Color Segmentation, Graph Centrality (Degree, Betweenness, PageRank)
-- **Voice, Speech & Routing:** Multi-Inflection Trajectory State Machines, Local Hybrid Model Routing (Cactus Needle 2, Model2Vec), Groq Cloud (`llama-3.3-70b-versatile`, `whisper-large-v3`), Sarvam AI (`bulbul:v3`, `saaras:v3`), Edge-TTS
-
-### Distributed Web Platforms, Fintech & Security
-- **Web Technologies:** Next.js 16 (App Router), React 19, TypeScript, Vite, Tailwind CSS v4, Vis-Network, React-Leaflet
-- **Routing & Real-Time Telemetry:** OSRM Street-Grid Snapping, Turn-by-Turn GPS State Machines, Server-Sent Events (SSE), Web Audio API Synthesis, PWA Service Workers
-- **Storage, Infra & Security:** Cloud Firestore, Firebase Auth, SQLite, Vercel Serverless, GitHub Actions, HMAC-SHA256 & Hash-Chain Audit Verification, SSRF & RBAC Defense
+- **Systems & Linux:** C++20, C, POSIX Syscalls (`mount`, `waitpid`, `socket`, `ioctl`), PID 1 Supervision, QEMU/KVM, Bash
+- **AI & Computer Vision:** Python 3, FastAPI, OpenCV, Google MediaPipe, NetworkX, Groq / Gemini / Sarvam AI, Edge-TTS
+- **Web & Infrastructure:** Next.js 16, React 19, TypeScript, Vite, Tailwind CSS v4, Node.js, SQLite, Firebase, GitHub Actions
 
 ---
 
 ## Featured Systems
 
-### 1. [FreeDot Linux](https://github.com/ItzSaurav/freedot-linux)
-**Custom C++20 PID 1 init supervisor, userspace ecosystem, and minimal bootable Linux distribution.**
-- **Supervisor Core:** Custom PID 1 init supervisor replacing SysV/systemd, executing virtual filesystem mounts (`/proc`, `/sys`, `/dev`, `/dev/pts`, `/run`), network socket `ioctl(SIOCSIFADDR)` interface bring-up (`lo`, `eth0`), and asynchronous `SIGCHLD` zombie process reaping.
-- **Dependency Ordering:** Declarative unit file parser (`/etc/freedot.d/`) executing Directed Acyclic Graph (DAG) topological sort for strict startup sequencing.
-- **Daemon IPC:** Bidirectional UNIX domain socket IPC server (`/run/freedot.sock`) with a dedicated `freedotctl` command-line utility for runtime daemon queries and lifecycle signals.
-- **Minimal Footprint & Recognition:** Boots upstream Linux LTS kernel (`bzImage`) into a custom 3.9 MB `initramfs` cpio rootfs in QEMU/KVM; selected for the [XERJ Corpus Hub](https://github.com/xerj-org/xerj) as a worked reference implementation for minimal C++20 Linux PID 1 init supervisors.
-- **Status:** [![CI](https://github.com/ItzSaurav/freedot-linux/actions/workflows/ci.yml/badge.svg)](https://github.com/ItzSaurav/freedot-linux) | [Repository](https://github.com/ItzSaurav/freedot-linux)
+### 1. [FreeDot Linux](https://github.com/ItzSaurav/freedot-linux) [![CI](https://github.com/ItzSaurav/freedot-linux/actions/workflows/ci.yml/badge.svg)](https://github.com/ItzSaurav/freedot-linux)
+**Custom C++20 PID 1 init supervisor and minimal bootable Linux distribution.**
+- Implements virtual filesystem mounts (`/proc`, `/sys`, `/dev`, `/run`), `ioctl(SIOCSIFADDR)` network bring-up, asynchronous `SIGCHLD` zombie reaping, and DAG topological service ordering (`/etc/freedot.d/`).
+- Exposes a `/run/freedot.sock` UNIX domain socket IPC server with `freedotctl` CLI and boots a 3.9 MB `initramfs` in QEMU/KVM; listed in the [XERJ Corpus Hub](https://github.com/xerj-org/xerj) as a reference C++20 PID 1 implementation.
 
 ### 2. [Sahaay & Seva Vaani (GHACK)](https://github.com/ItzSaurav/GHACK)
-**Multilingual civic voice-first welfare scheme discovery portal and C++20 conversational AI voicebot.**
-- **C++20 Voice Backend (`backend_cpp/`):** High-throughput HTTP service built with `cpp-httplib`, `nlohmann/json`, `libcurl`, and `OpenSSL`, featuring automatic Unicode/lexical language detection across English, Hindi, Gujarati, and Marathi with zero manual selectors.
-- **Speech & LLM Pipeline:** Integrates Groq Whisper (`whisper-large-v3`), Groq LLaMA 3.3 (`llama-3.3-70b-versatile`), and Sarvam AI (`bulbul:v3`, `saaras:v3`) alongside a server-side Edge-TTS neural audio cache (`/api/tts`) and deterministic offline fallback.
-- **Civic Intelligence & Document OCR:** Slot-based `check_scheme_eligibility` tool gating across 10 Indic languages, Web Audio API VAD auto-end detection, and multimodal Indian ID OCR (Aadhaar/PAN/Ration/Voter ID) with automatic UIDAI 8-digit privacy masking.
-- **Status:** [Repository](https://github.com/ItzSaurav/GHACK)
+**Multilingual civic voice-first welfare portal and C++20 conversational AI backend.**
+- High-throughput C++20 HTTP service (`cpp-httplib`, `nlohmann/json`, `libcurl`, `OpenSSL`) with automatic Unicode/lexical detection across English, Hindi, Gujarati, and Marathi.
+- Integrates Groq Whisper (`whisper-large-v3`), LLaMA 3.3 (`llama-3.3-70b-versatile`), Sarvam AI (`bulbul:v3`, `saaras:v3`), and Edge-TTS with deterministic offline fallback.
 
 ### 3. [Finora](https://github.com/ItzSaurav/Finora)
-**Retail fintech, counter POS, and predictive inventory intelligence platform for neighborhood merchants.**
-- **Counter POS & Zero-Overhead Audio:** High-speed checkout (`F2` shortcut) supporting Cash, UPI, and customer Khata credit settlements with Web Audio API synthetic barcode oscillators.
-- **Inventory & Credit Intelligence:** Real-time stock threshold monitoring, expiry alerts, margin analytics, digital Khata risk scoring with WhatsApp payment reminders, and distributor UPI QR invoice settlement.
-- **AI Business Copilot:** Restock guidance, seasonal demand insights, and dead-stock bundling powered by Gemini Flash in a React 19, TypeScript, Vite, and Tailwind CSS v4 interface.
-- **Status:** [Live Demo](https://itzsaurav.github.io/Finora/) | [Repository](https://github.com/ItzSaurav/Finora)
+**Retail fintech, counter POS, and predictive inventory intelligence platform.** ([Live Demo](https://itzsaurav.github.io/Finora/))
+- Built in React 19, TypeScript, Vite, and Tailwind CSS v4 with keyboard-driven POS checkout (`F2`), Cash/UPI/Khata settlements, and Web Audio API synthetic barcode feedback.
+- Includes real-time stock/expiry alerts, Khata risk scoring, distributor UPI QR invoice settlement, and a Gemini Flash restock copilot.
 
-### 4. [APNA Criminal Network Analysis (SIH 26189)](https://sih-criminal-network-analysis.vercel.app)
-**AI-powered criminal network analysis workstation built for Smart India Hackathon Problem Statement 26189.**
-- **Graph Science & Extraction:** Converts raw FIR narratives into interactive Vis-Network knowledge graphs via Cactus Needle 2 entity/relation extraction and NetworkX centrality metrics (degree, betweenness, PageRank).
-- **Investigator Workflow:** Statutory BNS/NDPS/Arms Act FIR presets, vector SVG node badges, node status tagging, evidence/note threads, and multi-officer case sharing.
-- **Deployment:** FastAPI Serverless Python backend with self-healing environment bootstrap deployed live on Vercel.
-- **Status:** [Live Demo](https://sih-criminal-network-analysis.vercel.app) *(Private Hackathon Repository)*
+### 4. [CB-Watch](https://github.com/ItzSaurav/CB-watch) [![CI](https://github.com/ItzSaurav/CB-watch/actions/workflows/ci.yml/badge.svg)](https://github.com/ItzSaurav/CB-watch)
+**Touchless Rubik's Cube timer driven by real-time computer vision heuristics.**
+- Tracks 21 3D hand landmarks via MediaPipe `HandLandmarker` using Euclidean fingertip-to-wrist ratios for zero-contact actuation.
+- Uses a 4-inflection trajectory state machine and HSV ROI color segmentation to reject spurious motion and verify solved cube faces.
 
-### 5. [CB-Watch](https://github.com/ItzSaurav/CB-watch)
-**Touchless Rubik's Cube timer utility driven by real-time computer vision heuristics.**
-- **Gesture Pipeline:** Google MediaPipe `HandLandmarker` tracking 21 3D landmarks per hand at low inference latency.
-- **Spatial Geometry:** Euclidean distance vectors comparing fingertip-to-wrist against knuckle-to-wrist ratios with a 30% margin threshold across primary digits for posture detection.
-- **State Filtering & Color Verification:** Temporal trajectory state machine requiring 4 directional inflection reversals to reject spurious motions, paired with HSV ROI segmentation for solved-face verification.
-- **Status:** [![CI](https://github.com/ItzSaurav/CB-watch/actions/workflows/ci.yml/badge.svg)](https://github.com/ItzSaurav/CB-watch) | [Repository](https://github.com/ItzSaurav/CB-watch)
+### Additional Engineering Projects
 
-### 6. [RainVision](https://github.com/ItzSaurav/rainvision)
-**AI-assisted monsoon navigation platform providing real-time flood hazard awareness.**
-- **Navigation Engine:** Street-grid vector snapping and turn-by-turn routing via Open Source Routing Machine (OSRM) integrated with React-Leaflet and CartoDB Dark Matter tiles.
-- **Telemetry & GPS:** Dynamic GPS auto-centering navigation loop maintaining map tracking and rerouting around active flooding sectors.
-- **Architecture:** Next.js 16 (App Router), TypeScript, Tailwind CSS, and Progressive Web App service workers.
-- **Status:** [Repository](https://github.com/ItzSaurav/rainvision)
-
----
-
-## Other Projects & Experiments
-
-| Project | Description | Tech Stack | Status & Links |
+| Project | Summary | Stack | Links |
 | :--- | :--- | :--- | :--- |
-| [**MC 26.3 Autonomous Agent**](https://github.com/ItzSaurav/mc-26-3-agent) | 4-layer autonomous Minecraft agent with In-JVM Baritone bridge, 50ms survival reflexes, Model2Vec edge router, and async LLM planner (27/27 tests). | Python 3.12, Minescript, Model2Vec, OpenAI SDK | [GitHub](https://github.com/ItzSaurav/mc-26-3-agent) |
-| [**Meeting Action Extractor**](https://github.com/ItzSaurav/meeting-action-extractor) | Dual-engine (Regex offline + Gemini API) meeting action item extractor with stdlib HTTP server, FastAPI ASGI app, and multi-format export (11/11 tests). | Python, FastAPI, HTML5, CSS3, Vanilla JS | [GitHub](https://github.com/ItzSaurav/meeting-action-extractor) |
-| [**StudyForge**](https://github.com/ItzSaurav/studyforge) | Gamified productivity web app with XP progression, levels, and streak tracking. | JavaScript, HTML5, CSS3, Firebase | [![CI](https://github.com/ItzSaurav/studyforge/actions/workflows/ci.yml/badge.svg)](https://github.com/ItzSaurav/studyforge) \| [Live Demo](https://studyforge-pearl.vercel.app/) \| [GitHub](https://github.com/ItzSaurav/studyforge) |
-| [**FoodShare**](https://github.com/ItzSaurav/FoodShare) | Community food-sharing progressive web app with fine-grained Cloud Firestore security rules. | JavaScript, Node.js, Firebase Auth, Firestore | [Live Demo](https://idp-blush.vercel.app/) \| [GitHub](https://github.com/ItzSaurav/FoodShare) |
-
----
-
-## Open Source Contributions
-
-| Repository | Contribution / Scope | Status | Pull Request |
-| :--- | :--- | :--- | :--- |
-| [**keel**](https://github.com/jjssmyhaks-dev/keel) | Audit hash-chain genesis verification, HMAC-SHA256 link tokens, 275-test anti-breach & connector audit suite, status API caching | In Review | [PR #1](https://github.com/jjssmyhaks-dev/keel/pull/1) |
-| [**CONTINUUM**](https://github.com/Under-Research-Labs/CONTINUUM) | Removed unreferenced duplicate memory governance guide | Merged | [PR #634](https://github.com/Under-Research-Labs/CONTINUUM/pull/634) |
-| [**lark**](https://github.com/lark-parser/lark) | Modernized SPPF parse tree documentation to Bootstrap 5 components | In Review | [PR #1638](https://github.com/lark-parser/lark/pull/1638) |
-| [**py-harness**](https://github.com/YauhenBichel/py-harness) | Project site documentation and GitHub Pages deployment guide | Merged | [PR #76](https://github.com/YauhenBichel/py-harness/pull/76) |
-| [**composable-data-stack**](https://github.com/RonaldHensbergen/composable-data-stack) | Documented ifNonempty conditional interpolation semantics | Merged | [PR #560](https://github.com/RonaldHensbergen/composable-data-stack/pull/560) |
-| [**vscode-agent-bell**](https://github.com/chahe-dridi/vscode-agent-bell) | Extension volume settings and Windows WAV audio scaling behavior | Merged | [PR #4](https://github.com/chahe-dridi/vscode-agent-bell/pull/4) |
+| **RainVision** | Monsoon flood-aware navigation PWA with OSRM street snapping and live GPS tracking | Next.js 16, TypeScript, React-Leaflet | [GitHub](https://github.com/ItzSaurav/rainvision) |
+| **MC 26.3 Autonomous Agent** | 4-layer Minecraft agent with In-JVM Baritone bridge, 50ms survival reflexes, and Model2Vec router (27/27 tests) | Python 3.12, Model2Vec, OpenAI SDK | [GitHub](https://github.com/ItzSaurav/mc-26-3-agent) |
+| **Meeting Action Extractor** | Dual-engine (Regex offline + Gemini API) extractor with stdlib HTTP + FastAPI ASGI app (11/11 tests) | Python, FastAPI, Vanilla JS | [GitHub](https://github.com/ItzSaurav/meeting-action-extractor) |
+| **APNA (SIH 26189)** | FIR-to-knowledge-graph criminal network analysis workstation with NetworkX centrality | FastAPI, Vis-Network, NetworkX | [Live Demo](https://sih-criminal-network-analysis.vercel.app) |
 
 ---
 
 ## Experience
 
-**AI Intern** — Genesys AI Technology *(Dec 2026 – Present)*  
-- Developing and implementing AI-based solutions, AI-powered products, and automation systems.
-- Exploring and integrating emerging AI technologies, tools, and frameworks into product workflows.
-
-**AI Research Intern** — Sunny Side Up *(May 2025 – Jun 2025)*  
-- Evaluated and benchmarked 50+ AI APIs and open-source models for latency, throughput, and integration feasibility across media processing pipelines.
-- Designed automation routines and API connector prototypes for content generation and layout validation workflows.
+- **AI Intern** — Genesys AI Technology *(Dec 2026 – Present)*: Developing AI-based solutions, AI-powered products, and automation systems across client and internal workflows.
+- **AI Research Intern** — Sunny Side Up *(May 2025 – Jun 2025)*: Benchmarked 50+ AI APIs and open-source models and prototyped automated content and workspace workflows.
 
 ---
 
-## Contact & Dispatch
+## Open Source Contributions
 
-- **Location:** Bangalore, India (`Asia/Kolkata` / IST)
-- **Portfolio:** [itzsaurav.github.io](https://itzsaurav.github.io/)
-- **Email:** [sauravmishra9045@gmail.com](mailto:sauravmishra9045@gmail.com)
-- **LinkedIn:** [linkedin.com/in/saurav-mishra-dev](https://www.linkedin.com/in/saurav-mishra-dev/)
-- **Resume:** [Saurav_Mishra_Resume.pdf](https://itzsaurav.github.io/Saurav_Mishra_Resume.pdf)
+| Repository | Scope | Status | PR |
+| :--- | :--- | :--- | :--- |
+| **CONTINUUM** | Removed unreferenced duplicate memory governance guide | Merged | [PR #634](https://github.com/Under-Research-Labs/CONTINUUM/pull/634) |
+| **py-harness** | Project documentation and GitHub Pages deployment guide | Merged | [PR #76](https://github.com/YauhenBichel/py-harness/pull/76) |
+| **composable-data-stack** | Documented `ifNonempty` conditional interpolation semantics | Merged | [PR #560](https://github.com/RonaldHensbergen/composable-data-stack/pull/560) |
+| **vscode-agent-bell** | Documented volume settings and Windows WAV audio scaling | Merged | [PR #4](https://github.com/chahe-dridi/vscode-agent-bell/pull/4) |
+| **rocketmq-rust** | Added Apache 2.0 license compliance headers to RPC transport | Merged | [PR #10075](https://github.com/mxsm/rocketmq-rust/pull/10075) |
+| **keel** | Audit hash-chain genesis check, HMAC-SHA256 tokens, 275-test suite, status caching | In Review | [PR #1](https://github.com/jjssmyhaks-dev/keel/pull/1) |
+| **lark** | Modernized SPPF parse tree documentation to Bootstrap 5 | In Review | [PR #1638](https://github.com/lark-parser/lark/pull/1638) |
