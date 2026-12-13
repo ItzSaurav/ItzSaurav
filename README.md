@@ -100,6 +100,10 @@ Systems and software engineer based in Bangalore, India. Operating across the so
 
 ## Experience
 
+**AI Intern** — Genesys AI Technology *(Dec 2026 – Present)*  
+- Developing and implementing AI-based solutions, AI-powered products, and automation systems.
+- Exploring and integrating emerging AI technologies, tools, and frameworks into product workflows.
+
 **AI Research Intern** — Sunny Side Up *(May 2025 – Jun 2025)*  
 - Evaluated and benchmarked 50+ AI APIs and open-source models for latency, throughput, and integration feasibility across media processing pipelines.
 - Designed automation routines and API connector prototypes for content generation and layout validation workflows.
