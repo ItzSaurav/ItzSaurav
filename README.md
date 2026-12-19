@@ -1,6 +1,6 @@
 # Saurav Mishra
 
-Systems and software engineer in Bangalore, India (`Asia/Kolkata`). Building low-latency C++20 Linux systems, computer vision state engines, and AI-powered web platforms.
+Systems and software engineer (Saurav G Mishra) in Bangalore, India (`Asia/Kolkata`). Building low-latency C++20 Linux systems, computer vision state engines, and AI-powered web platforms.
 
 [Portfolio](https://itzsaurav.github.io/) | [Resume (PDF)](https://itzsaurav.github.io/Saurav_Mishra_Resume.pdf) | [LinkedIn](https://www.linkedin.com/in/saurav-mishra-dev/) | [Email](mailto:sauravmishra9045@gmail.com)
 
