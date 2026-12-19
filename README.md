@@ -16,7 +16,7 @@ Systems and software engineer in Bangalore, India (`Asia/Kolkata`). Building low
 
 ## Featured Systems
 
-### 1. [FreeDot Linux](https://github.com/ItzSaurav/freedot-linux) [![CI](https://github.com/ItzSaurav/freedot-linux/actions/workflows/ci.yml/badge.svg)](https://github.com/ItzSaurav/freedot-linux)
+### 1. [FreeDot Linux](https://github.com/ItzSaurav/freedot-linux) [![CI](https://github.com/ItzSaurav/freedot-linux/actions/workflows/ci.yml/badge.svg)](https://github.com/ItzSaurav/freedot-linux) — [Architecture & Docs](https://itzsaurav.github.io/freedot-linux/)
 **Custom C++20 PID 1 init supervisor and minimal bootable Linux distribution.**
 - Implements virtual filesystem mounts (`/proc`, `/sys`, `/dev`, `/run`), `ioctl(SIOCSIFADDR)` network bring-up, asynchronous `SIGCHLD` zombie reaping, and DAG topological service ordering (`/etc/freedot.d/`).
 - Exposes a `/run/freedot.sock` UNIX domain socket IPC server with `freedotctl` CLI and boots a 3.9 MB `initramfs` in QEMU/KVM; listed in the [XERJ Corpus Hub](https://github.com/xerj-org/xerj) as a reference C++20 PID 1 implementation.
